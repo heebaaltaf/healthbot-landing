@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBot - AI Chatbot for Health & Wellness Shopify Stores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .cta-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .cta-form h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        input[type="email"],
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        input[type="email"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        .features {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .problem {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .problem-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .problem-list li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fff3f3;
+            border-left: 4px solid #f44336;
+            font-size: 1.1em;
+        }
+        
+        .solution-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .solution-list li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f1f8f4;
+            border-left: 4px solid #4caf50;
+            font-size: 1.1em;
+        }
+        
+        .pricing {
+            padding: 80px 20px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .pricing h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .price-note {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .beta-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="container">
+            <div class="beta-badge">🚀 BETA LAUNCHING SOON</div>
+            <h1>Stop Losing Sales to Unanswered Supplement Questions</h1>
+            <p class="subtitle">HealthBot is the only AI chatbot built specifically for health & wellness Shopify stores—answers customer questions 24/7 while staying FDA-compliant</p>
+            
+            <div class="cta-form">
+                <h2>Join the Beta Waitlist</h2>
+                <p style="color: #666; margin-bottom: 20px;">Limited to first 20 stores. Get 60 days free + lifetime 50% discount.</p>
+                <form id="waitlist-form">
+                    <input type="text" id="store-name" placeholder="Your Store Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <input type="text" id="shopify-url" placeholder="Shopify Store URL (optional)">
+                    <button type="submit">Reserve My Spot →</button>
+                </form>
+                <div class="success-message" id="success-message">
+                    🎉 You're on the list! We'll contact you within 48 hours.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="problem">
+        <div class="container">
+            <h2 style="font-size: 2.5em; margin-bottom: 20px; text-align: center;">The Problem with Generic Chatbots</h2>
+            <p style="text-align: center; font-size: 1.2em; color: #666; margin-bottom: 40px;">
+                Health & wellness stores have unique challenges that generic chatbots can't handle
+            </p>
+            <ul class="problem-list">
+                <li>❌ They give medical advice (huge liability risk)</li>
+                <li>❌ They don't understand supplement regulations</li>
+                <li>❌ They can't answer ingredient or allergen questions properly</li>
+                <li>❌ They provide generic responses that don't convert to sales</li>
+                <li>❌ They require manual training and constant updating</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="features">
+        <div class="container">
+            <h2 style="font-size: 2.5em; margin-bottom: 20px; text-align: center;">Why HealthBot is Different</h2>
+            <p style="text-align: center; font-size: 1.2em; color: #666; margin-bottom: 40px;">
+                Built specifically for health & wellness e-commerce
+            </p>
+            <ul class="solution-list">
+                <li>✅ <strong>Compliance-First Design</strong> - Never gives medical advice, always includes proper disclaimers</li>
+                <li>✅ <strong>Ingredient Intelligence</strong> - Understands vitamins, herbs, supplements, and their interactions</li>
+                <li>✅ <strong>Allergy-Aware</strong> - Checks products against customer allergies and dietary restrictions</li>
+                <li>✅ <strong>Smart Recommendations</strong> - Suggests products based on health goals (sleep, energy, immunity, etc.)</li>
+                <li>✅ <strong>Auto-Syncs</strong> - Learns from your product catalog automatically</li>
+                <li>✅ <strong>Revenue Tracking</strong> - See exactly which conversations lead to sales</li>
+            </ul>
+            
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Legal Protection</h3>
+                    <p>Built-in safeguards ensure you never cross FDA compliance lines</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🧬</div>
+                    <h3>Health Expertise</h3>
+                    <p>Pre-trained on supplements, vitamins, herbs, and wellness products</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Boost Sales</h3>
+                    <p>Converts browsers to buyers with smart product recommendations</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>24/7 Support</h3>
+                    <p>Never miss a sale—answer questions even when you're sleeping</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Sales Analytics</h3>
+                    <p>Track ROI with conversation-to-sale attribution</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🚀</div>
+                    <h3>5-Min Setup</h3>
+                    <p>Install from Shopify App Store, no coding required</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="pricing">
+        <div class="container">
+            <h2>Beta Pricing</h2>
+            <p class="price-note">First 20 beta testers get:</p>
+            <div style="background: white; padding: 40px; border-radius: 10px; max-width: 500px; margin: 30px auto; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <h3 style="color: #667eea; font-size: 2em; margin-bottom: 20px;">Beta Founder Deal</h3>
+                <p style="font-size: 3em; color: #333; font-weight: 700; margin-bottom: 10px;">FREE</p>
+                <p style="font-size: 1.2em; color: #666; margin-bottom: 30px;">for 60 days, then...</p>
+                <p style="font-size: 2em; color: #4caf50; font-weight: 700; margin-bottom: 10px;">50% OFF</p>
+                <p style="font-size: 1.2em; color: #666; margin-bottom: 30px;">for lifetime</p>
+                <p style="color: #333; font-size: 1.1em;">That's $14.50/month instead of $29/month</p>
+            </div>
+            <p style="margin-top: 30px; color: #666;">Regular pricing after beta: $29-149/month</p>
+        </div>
+    </div>
+    
+    <div class="hero" style="padding: 60px 20px;">
+        <div class="container">
+            <h2 style="font-size: 2.5em; margin-bottom: 30px;">Ready to Automate Your Health Store Support?</h2>
+            <div class="cta-form">
+                <h2>Join the Beta Waitlist</h2>
+                <form id="waitlist-form-2">
+                    <input type="text" placeholder="Your Store Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Shopify Store URL (optional)">
+                    <button type="submit">Reserve My Spot →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simple form handler - in production, this would POST to a backend
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const storeName = document.getElementById('store-name').value;
+            const email = document.getElementById('email').value;
+            const shopifyUrl = document.getElementById('shopify-url').value;
+            
+            // Store in localStorage for now (in production, send to backend)
+            const submission = {
+                storeName,
+                email,
+                shopifyUrl,
+                timestamp: new Date().toISOString()
+            };
+            
+            let submissions = JSON.parse(localStorage.getItem('healthbot-submissions') || '[]');
+            submissions.push(submission);
+            localStorage.setItem('healthbot-submissions', JSON.stringify(submissions));
+            
+            // Show success message
+            document.getElementById('waitlist-form').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            // Log to console (in production, this would be an API call)
+            console.log('New signup:', submission);
+        });
+        
+        document.getElementById('waitlist-form-2').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thanks for your interest! We\'ll contact you soon.');
+        });
+    </script>
+</body>
+</html>
