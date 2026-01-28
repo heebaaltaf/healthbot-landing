@@ -11,6 +11,7 @@
 
     gtag('config', 'G-4ZJCH13NV1');
     </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HealthBot - AI Chatbot for Health & Wellness Shopify Stores</title>
@@ -220,10 +221,14 @@
             <div class="cta-form">
                 <h2>Join the Beta Waitlist</h2>
                 <p style="color: #666; margin-bottom: 20px;">Limited to first 20 stores. Get 60 days free + lifetime 50% discount.</p>
-                <form id="waitlist-form">
-                    <input type="text" id="store-name" placeholder="Your Store Name" required>
-                    <input type="email" id="email" placeholder="Your Email" required>
-                    <input type="text" id="shopify-url" placeholder="Shopify Store URL (optional)">
+                
+                <!-- FORMSPREE FORM - Replace YOUR_FORM_ID with your actual form ID -->
+                <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="waitlist-form">
+                    <input type="text" name="store-name" placeholder="Your Store Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="shopify-url" placeholder="Shopify Store URL (optional)">
+                    <input type="hidden" name="_subject" value="New HealthBot Beta Signup!">
+                    <input type="hidden" name="_next" value="#success">
                     <button type="submit">Reserve My Spot →</button>
                 </form>
                 <div class="success-message" id="success-message">
@@ -325,10 +330,11 @@
             <h2 style="font-size: 2.5em; margin-bottom: 30px;">Ready to Automate Your Health Store Support?</h2>
             <div class="cta-form">
                 <h2>Join the Beta Waitlist</h2>
-                <form id="waitlist-form-2">
-                    <input type="text" placeholder="Your Store Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <input type="text" placeholder="Shopify Store URL (optional)">
+                <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <input type="text" name="store-name" placeholder="Your Store Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="shopify-url" placeholder="Shopify Store URL (optional)">
+                    <input type="hidden" name="_subject" value="New HealthBot Beta Signup!">
                     <button type="submit">Reserve My Spot →</button>
                 </form>
             </div>
@@ -336,38 +342,11 @@
     </div>
     
     <script>
-        // Simple form handler - in production, this would POST to a backend
-        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const storeName = document.getElementById('store-name').value;
-            const email = document.getElementById('email').value;
-            const shopifyUrl = document.getElementById('shopify-url').value;
-            
-            // Store in localStorage for now (in production, send to backend)
-            const submission = {
-                storeName,
-                email,
-                shopifyUrl,
-                timestamp: new Date().toISOString()
-            };
-            
-            let submissions = JSON.parse(localStorage.getItem('healthbot-submissions') || '[]');
-            submissions.push(submission);
-            localStorage.setItem('healthbot-submissions', JSON.stringify(submissions));
-            
-            // Show success message
-            document.getElementById('waitlist-form').style.display = 'none';
+        // Show success message if redirected back with #success
+        if (window.location.hash === '#success') {
             document.getElementById('success-message').style.display = 'block';
-            
-            // Log to console (in production, this would be an API call)
-            console.log('New signup:', submission);
-        });
-        
-        document.getElementById('waitlist-form-2').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thanks for your interest! We\'ll contact you soon.');
-        });
+            document.getElementById('waitlist-form').style.display = 'none';
+        }
     </script>
 </body>
 </html>
